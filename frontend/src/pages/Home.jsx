@@ -26,29 +26,49 @@ function Home() {
         </div>
       </section>
 
-      <section className="container" style={{ padding: '64px 24px', textAlign: 'center' }}>
-        <h2 style={{ fontSize: '26px', marginBottom: '40px' }}>Why job seekers choose us</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '24px' }}>
-          <div className="card">
-            <h3 style={{ fontSize: '17px', marginBottom: '8px' }}>Verified employers</h3>
-            <p style={{ color: 'var(--text-muted)', fontSize: '14px', margin: 0 }}>
-              Every job comes from a registered company, not a scraped listing.
-            </p>
-          </div>
-          <div className="card">
-            <h3 style={{ fontSize: '17px', marginBottom: '8px' }}>One-click apply</h3>
-            <p style={{ color: 'var(--text-muted)', fontSize: '14px', margin: 0 }}>
-              Upload your resume once and apply to roles in seconds.
-            </p>
-          </div>
-          <div className="card">
-            <h3 style={{ fontSize: '17px', marginBottom: '8px' }}>Track everything</h3>
-            <p style={{ color: 'var(--text-muted)', fontSize: '14px', margin: 0 }}>
-              See the live status of every application from your dashboard.
-            </p>
-          </div>
-        </div>
-      </section>
+      <section className="container" style={{ padding: '72px 24px', textAlign: 'center' }}>
+  <h2 style={{ fontSize: '26px', marginBottom: '48px' }}>Why job seekers choose us</h2>
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '24px' }}>
+    <div className="card card-hover">
+      <div style={{
+        width: '44px', height: '44px', borderRadius: '12px',
+        background: 'var(--primary-light)', color: 'var(--primary-dark)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        fontSize: '20px', margin: '0 auto 16px',
+      }}>✓</div>
+      <h3 style={{ fontSize: '17px', marginBottom: '8px' }}>Verified employers</h3>
+      <p style={{ fontSize: '14px', margin: 0 }}>
+        Every job comes from a registered company, not a scraped listing.
+      </p>
+    </div>
+
+    <div className="card card-hover">
+      <div style={{
+        width: '44px', height: '44px', borderRadius: '12px',
+        background: 'var(--accent-light)', color: 'var(--accent-dark)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        fontSize: '20px', margin: '0 auto 16px',
+      }}>⚡</div>
+      <h3 style={{ fontSize: '17px', marginBottom: '8px' }}>One-click apply</h3>
+      <p style={{ fontSize: '14px', margin: 0 }}>
+        Upload your resume once and apply to roles in seconds.
+      </p>
+    </div>
+
+    <div className="card card-hover">
+      <div style={{
+        width: '44px', height: '44px', borderRadius: '12px',
+        background: 'var(--warning-light)', color: 'var(--warning)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        fontSize: '20px', margin: '0 auto 16px',
+      }}>📊</div>
+      <h3 style={{ fontSize: '17px', marginBottom: '8px' }}>Track everything</h3>
+      <p style={{ fontSize: '14px', margin: 0 }}>
+        See the live status of every application from your dashboard.
+      </p>
+    </div>
+  </div>
+</section>
     </div>
   );
 }

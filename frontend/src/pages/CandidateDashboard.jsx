@@ -20,40 +20,52 @@ function CandidateDashboard() {
     fetchApplications();
   }, []);
 
-  const statusColor = {
-    pending: '#BA7517',
-    reviewed: '#185FA5',
-    accepted: '#3B6D11',
-    rejected: '#A32D2D',
+  const statusBadge = {
+    pending: 'badge-warning',
+    reviewed: 'badge-primary',
+    accepted: 'badge-accent',
+    rejected: 'badge-danger',
   };
 
-  if (loading) return <p style={{ padding: '32px' }}>Loading...</p>;
+  if (loading) {
+    return (
+      <div className="container" style={{ padding: '48px 24px' }}>
+        <h2 style={{ marginBottom: '24px' }}>My Applications</h2>
+        {[1, 2].map((i) => (
+          <div key={i} className="skeleton" style={{ height: '110px', marginBottom: '16px' }} />
+        ))}
+      </div>
+    );
+  }
 
   return (
-    <div style={{ padding: '32px' }}>
-      <h2>My Applications</h2>
-      {applications.length === 0 && <p>You haven't applied to any jobs yet.</p>}
+    <div className="container" style={{ padding: '48px 24px' }}>
+      <h2 style={{ marginBottom: '4px' }}>My Applications</h2>
+      <p style={{ marginBottom: '32px' }}>
+        {applications.length} {applications.length === 1 ? 'application' : 'applications'} submitted
+      </p>
+
+      {applications.length === 0 && (
+        <div className="card" style={{ textAlign: 'center', padding: '48px' }}>
+          <p style={{ marginBottom: '16px' }}>You haven't applied to any jobs yet.</p>
+          <Link to="/jobs" className="btn btn-primary">Browse jobs</Link>
+        </div>
+      )}
+
       {applications.map((app) => (
-        <div key={app._id} style={{
-          border: '1px solid #ddd',
-          borderRadius: '8px',
-          padding: '16px',
-          marginBottom: '12px',
-        }}>
-          <h3 style={{ margin: '0 0 8px' }}>{app.job?.title || 'Job no longer available'}</h3>
+        <div key={app._id} className="card card-hover" style={{ marginBottom: '16px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px', marginBottom: '10px' }}>
+            <div>
+              <h3 style={{ marginBottom: '4px' }}>{app.job?.title || 'Job no longer available'}</h3>
+              {app.job && (
+                <p style={{ fontSize: '13.5px' }}>{app.job.location} · {app.job.jobType}</p>
+              )}
+            </div>
+            <span className={`badge ${statusBadge[app.status]}`}>{app.status}</span>
+          </div>
           {app.job && (
-            <p style={{ margin: '0 0 8px', color: '#555' }}>
-              {app.job.location} · {app.job.jobType}
-            </p>
-          )}
-          <p style={{ margin: '0 0 8px' }}>
-            Status: <span style={{ color: statusColor[app.status], fontWeight: 500 }}>
-              {app.status}
-            </span>
-          </p>
-          {app.job && (
-            <Link to={`/jobs/${app.job._id}`} style={{ color: '#185FA5' }}>
-              View job →
+            <Link to={`/jobs/${app.job._id}`} className="btn btn-outline btn-sm">
+              View job
             </Link>
           )}
         </div>

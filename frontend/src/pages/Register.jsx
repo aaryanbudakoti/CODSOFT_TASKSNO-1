@@ -1,14 +1,10 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 function Register() {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    password: '',
-    role: 'candidate',
-    companyName: '',
+    name: '', email: '', password: '', role: 'candidate', companyName: '',
   });
   const [error, setError] = useState('');
   const { register } = useAuth();
@@ -23,82 +19,56 @@ function Register() {
     setError('');
     try {
       const data = await register(formData);
-      if (data.role === 'employer') {
-        navigate('/employer/dashboard');
-      } else {
-        navigate('/candidate/dashboard');
-      }
+      navigate(data.role === 'employer' ? '/employer/dashboard' : '/candidate/dashboard');
     } catch (err) {
       setError(err.response?.data?.message || 'Registration failed');
     }
   };
 
   return (
-    <div style={{ maxWidth: '400px', margin: '60px auto', padding: '0 16px' }}>
-      <h2>Create account</h2>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          name="name"
-          placeholder="Full name"
-          value={formData.name}
-          onChange={handleChange}
-          required
-          style={{ width: '100%', padding: '10px', marginBottom: '12px' }}
-        />
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          value={formData.email}
-          onChange={handleChange}
-          required
-          style={{ width: '100%', padding: '10px', marginBottom: '12px' }}
-        />
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          value={formData.password}
-          onChange={handleChange}
-          required
-          style={{ width: '100%', padding: '10px', marginBottom: '12px' }}
-        />
+    <div style={{ background: 'var(--bg-soft)', minHeight: 'calc(100vh - 64px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
+      <div className="card" style={{ maxWidth: '420px', width: '100%' }}>
+        <h2 style={{ marginBottom: '6px' }}>Create your account</h2>
+        <p style={{ fontSize: '14px', marginBottom: '24px' }}>Join JobBoard to get started</p>
 
-        <select
-          name="role"
-          value={formData.role}
-          onChange={handleChange}
-          style={{ width: '100%', padding: '10px', marginBottom: '12px' }}
-        >
-          <option value="candidate">Candidate</option>
-          <option value="employer">Employer</option>
-        </select>
+        <form onSubmit={handleSubmit}>
+          <label className="field-label">Full name</label>
+          <input name="name" className="input" placeholder="Your name" value={formData.name} onChange={handleChange} required />
 
-        {formData.role === 'employer' && (
-          <input
-            type="text"
-            name="companyName"
-            placeholder="Company name"
-            value={formData.companyName}
-            onChange={handleChange}
-            style={{ width: '100%', padding: '10px', marginBottom: '12px' }}
-          />
-        )}
+          <label className="field-label">Email</label>
+          <input name="email" type="email" className="input" placeholder="you@example.com" value={formData.email} onChange={handleChange} required />
 
-        {error && <p style={{ color: 'red' }}>{error}</p>}
-        <button type="submit" style={{
-          width: '100%',
-          padding: '10px',
-          backgroundColor: '#639922',
-          color: '#fff',
-          border: 'none',
-          borderRadius: '6px',
-          cursor: 'pointer',
-        }}>
-          Register
-        </button>
-      </form>
+          <label className="field-label">Password</label>
+          <input name="password" type="password" className="input" placeholder="••••••••" value={formData.password} onChange={handleChange} required />
+
+          <label className="field-label">I am a</label>
+          <select name="role" className="input" value={formData.role} onChange={handleChange}>
+            <option value="candidate">Candidate</option>
+            <option value="employer">Employer</option>
+          </select>
+
+          {formData.role === 'employer' && (
+            <>
+              <label className="field-label">Company name</label>
+              <input name="companyName" className="input" placeholder="Company name" value={formData.companyName} onChange={handleChange} />
+            </>
+          )}
+
+          {error && (
+            <div className="badge badge-danger" style={{ display: 'block', padding: '10px 14px', marginBottom: '14px', fontWeight: 400 }}>
+              {error}
+            </div>
+          )}
+
+          <button type="submit" className="btn btn-accent" style={{ width: '100%' }}>
+            Register
+          </button>
+        </form>
+
+        <p style={{ textAlign: 'center', fontSize: '14px', marginTop: '20px' }}>
+          Already have an account? <Link to="/login" style={{ color: 'var(--primary)' }}>Log in</Link>
+        </p>
+      </div>
     </div>
   );
 }

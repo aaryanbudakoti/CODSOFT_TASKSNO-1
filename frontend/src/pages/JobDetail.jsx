@@ -32,18 +32,15 @@ function JobDetail() {
       setApplyStatus('Please select a resume file.');
       return;
     }
-
     setSubmitting(true);
     setApplyStatus('');
-
     const formData = new FormData();
     formData.append('resume', resumeFile);
-
     try {
       await api.post(`/applications/${id}`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
-      setApplyStatus('Application submitted successfully!');
+      setApplyStatus('success');
     } catch (error) {
       setApplyStatus(error.response?.data?.message || 'Failed to apply.');
     } finally {
@@ -51,54 +48,83 @@ function JobDetail() {
     }
   };
 
-  if (loading) return <p style={{ padding: '32px' }}>Loading...</p>;
-  if (!job) return <p style={{ padding: '32px' }}>Job not found.</p>;
+  if (loading) {
+    return (
+      <div className="container" style={{ padding: '48px 24px', maxWidth: '760px' }}>
+        <div className="skeleton" style={{ height: '200px', marginBottom: '20px' }} />
+        <div className="skeleton" style={{ height: '150px' }} />
+      </div>
+    );
+  }
+  if (!job) return <p style={{ padding: '48px 24px' }}>Job not found.</p>;
 
   return (
-    <div style={{ padding: '32px', maxWidth: '700px' }}>
-      <h2 style={{ margin: '0 0 8px' }}>{job.title}</h2>
-      <p style={{ color: '#555', margin: '0 0 4px' }}>
-        {job.location} · {job.jobType}
-      </p>
-      <p style={{ color: '#555', margin: '0 0 16px' }}>
-        Posted by {job.postedBy?.companyName || job.postedBy?.name}
-      </p>
-      {job.salaryRange && (
-        <p style={{ margin: '0 0 16px', fontWeight: 500 }}>{job.salaryRange}</p>
-      )}
-      <p style={{ margin: '0 0 24px', lineHeight: '1.6' }}>{job.description}</p>
+    <div className="container" style={{ padding: '48px 24px', maxWidth: '760px' }}>
+      <div className="card" style={{ marginBottom: '20px' }}>
+        <div style={{ display: 'flex', gap: '16px', marginBottom: '20px' }}>
+          <div style={{
+            width: '56px', height: '56px', borderRadius: '12px',
+            background: 'var(--primary)', color: '#fff',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            fontSize: '22px', fontWeight: 600, flexShrink: 0,
+          }}>
+            {(job.postedBy?.companyName || job.postedBy?.name || 'J')[0].toUpperCase()}
+          </div>
+          <div>
+            <h2 style={{ marginBottom: '4px' }}>{job.title}</h2>
+            <p style={{ fontSize: '14.5px' }}>
+              {job.postedBy?.companyName || job.postedBy?.name} · {job.location}
+            </p>
+          </div>
+        </div>
 
-      {!user && <p>Please <a href="/login">log in</a> as a candidate to apply.</p>}
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '24px' }}>
+          <span className="badge badge-primary">{job.jobType}</span>
+          <span className="badge badge-accent">{job.category}</span>
+          {job.salaryRange && <span className="badge badge-warning">{job.salaryRange}</span>}
+        </div>
+
+        <h3 style={{ fontSize: '15px', marginBottom: '10px' }}>Job description</h3>
+        <p style={{ fontSize: '14.5px', whiteSpace: 'pre-wrap' }}>{job.description}</p>
+      </div>
+
+      {!user && (
+        <div className="card" style={{ textAlign: 'center' }}>
+          <p style={{ marginBottom: '12px' }}>Log in as a candidate to apply for this role.</p>
+          <a href="/login" className="btn btn-primary">Log in</a>
+        </div>
+      )}
 
       {user && user.role === 'candidate' && (
-        <form onSubmit={handleApply}>
-          <input
-            type="file"
-            accept=".pdf,.doc,.docx"
-            onChange={(e) => setResumeFile(e.target.files[0])}
-            style={{ marginBottom: '12px', display: 'block' }}
-          />
-          <button
-            type="submit"
-            disabled={submitting}
-            style={{
-              backgroundColor: '#639922',
-              color: '#fff',
-              border: 'none',
-              padding: '12px 28px',
-              borderRadius: '6px',
-              fontWeight: 500,
-              cursor: submitting ? 'not-allowed' : 'pointer',
-            }}
-          >
-            {submitting ? 'Submitting...' : 'Apply Now'}
-          </button>
-          {applyStatus && <p style={{ marginTop: '12px' }}>{applyStatus}</p>}
-        </form>
+        <div className="card">
+          <h3 style={{ fontSize: '16px', marginBottom: '16px' }}>Apply for this role</h3>
+          {applyStatus === 'success' ? (
+            <div className="badge badge-accent" style={{ fontSize: '14px', padding: '10px 16px' }}>
+              Application submitted successfully
+            </div>
+          ) : (
+            <form onSubmit={handleApply}>
+              <input
+                type="file"
+                accept=".pdf,.doc,.docx"
+                onChange={(e) => setResumeFile(e.target.files[0])}
+                style={{ marginBottom: '14px', display: 'block', fontSize: '14px' }}
+              />
+              <button type="submit" disabled={submitting} className="btn btn-accent">
+                {submitting ? 'Submitting...' : 'Apply Now'}
+              </button>
+              {applyStatus && applyStatus !== 'success' && (
+                <p style={{ marginTop: '10px', color: 'var(--danger)', fontSize: '13.5px' }}>{applyStatus}</p>
+              )}
+            </form>
+          )}
+        </div>
       )}
 
       {user && user.role === 'employer' && (
-        <p style={{ color: '#888' }}>Employers cannot apply to jobs.</p>
+        <div className="card" style={{ textAlign: 'center' }}>
+          <p style={{ fontSize: '14px' }}>Employers cannot apply to jobs.</p>
+        </div>
       )}
     </div>
   );

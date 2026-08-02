@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
 import Home from './pages/Home';
 import JobListings from './pages/JobListings';
@@ -46,6 +47,7 @@ function App() {
           }
         />
       </Routes>
+      <Footer />
     </>
   );
 }

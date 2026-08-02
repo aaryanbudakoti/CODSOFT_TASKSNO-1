@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import api from '../services/api';
 
 function ViewApplicants() {
@@ -31,30 +31,86 @@ function ViewApplicants() {
     }
   };
 
-  const statusColor = {
-    pending: '#BA7517',
-    reviewed: '#185FA5',
-    accepted: '#3B6D11',
-    rejected: '#A32D2D',
+  const statusBadge = {
+    pending: 'badge-warning',
+    reviewed: 'badge-primary',
+    accepted: 'badge-accent',
+    rejected: 'badge-danger',
   };
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) {
+    return (
+      <div className="container" style={{ padding: '48px 24px' }}>
+        <h2 style={{ marginBottom: '24px' }}>Applicants</h2>
+        {[1, 2].map((i) => (
+          <div key={i} className="skeleton" style={{ height: '130px', marginBottom: '16px' }} />
+        ))}
+      </div>
+    );
+  }
 
   return (
-    <div style={{ padding: '32px' }}>
-      <h2>Applicants</h2>
-      {applications.length === 0 && <p>No applications yet.</p>}
+    <div className="container" style={{ padding: '48px 24px' }}>
+      <Link to="/employer/dashboard" style={{ fontSize: '13.5px', color: 'var(--text-muted)', textDecoration: 'none' }}>
+        ← Back to dashboard
+      </Link>
+      <h2 style={{ margin: '12px 0 4px' }}>Applicants</h2>
+      <p style={{ marginBottom: '32px' }}>
+        {applications.length} {applications.length === 1 ? 'application' : 'applications'} received
+      </p>
+
+      {applications.length === 0 && (
+        <div className="card" style={{ textAlign: 'center', padding: '48px' }}>
+          <p>No applications yet.</p>
+        </div>
+      )}
+
       {applications.map((app) => (
-        <div key={app._id} style={{ border: '1px solid #ddd', borderRadius: '8px', padding: '16px', marginBottom: '12px' }}>
-          <h4>{app.candidate?.name}</h4>
-          <p>{app.candidate?.email}</p>
-          <p>Status: {app.status}</p>
-          <a href={`http://localhost:5000${app.resumeUrl}`} target="_blank" rel="noopener noreferrer">
-            View Resume
-          </a>
-          <div style={{ marginTop: '10px' }}>
-            <button onClick={() => handleStatusChange(app._id, 'accepted')}>Accept</button>
-            <button onClick={() => handleStatusChange(app._id, 'rejected')}>Reject</button>
+        <div key={app._id} className="card card-hover" style={{ marginBottom: '16px' }}>
+          <div style={{ display: 'flex', gap: '14px', marginBottom: '16px' }}>
+            <div style={{
+              width: '44px', height: '44px', borderRadius: '50%',
+              background: 'var(--primary-light)', color: 'var(--primary-dark)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              fontSize: '16px', fontWeight: 600, flexShrink: 0,
+            }}>
+              {app.candidate?.name?.[0]?.toUpperCase() || '?'}
+            </div>
+            <div style={{ flex: 1 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
+                <div>
+                  <h3 style={{ marginBottom: '2px' }}>{app.candidate?.name}</h3>
+                  <p style={{ fontSize: '13.5px' }}>{app.candidate?.email}</p>
+                </div>
+                <span className={`badge ${statusBadge[app.status]}`}>{app.status}</span>
+              </div>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
+            
+              href={`http://localhost:5000${app.resumeUrl}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline btn-sm"
+            <a>
+              View resume
+            </a>
+
+            {app.status === 'pending' || app.status === 'reviewed' ? (
+              <>
+                <button onClick={() => handleStatusChange(app._id, 'accepted')} className="btn btn-accent btn-sm">
+                  Accept
+                </button>
+                <button onClick={() => handleStatusChange(app._id, 'rejected')} className="btn btn-danger btn-sm">
+                  Reject
+                </button>
+              </>
+            ) : (
+              <span style={{ fontSize: '13px' }}>
+                Decision made — application {app.status}
+              </span>
+            )}
           </div>
         </div>
       ))}

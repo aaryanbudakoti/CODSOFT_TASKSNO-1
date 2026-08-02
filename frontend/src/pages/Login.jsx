@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 function Login() {
@@ -14,49 +14,53 @@ function Login() {
     setError('');
     try {
       const data = await login(email, password);
-      if (data.role === 'employer') {
-        navigate('/employer/dashboard');
-      } else {
-        navigate('/candidate/dashboard');
-      }
+      navigate(data.role === 'employer' ? '/employer/dashboard' : '/candidate/dashboard');
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed');
     }
   };
 
   return (
-    <div style={{ maxWidth: '400px', margin: '60px auto', padding: '0 16px' }}>
-      <h2>Log in</h2>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-          style={{ width: '100%', padding: '10px', marginBottom: '12px' }}
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-          style={{ width: '100%', padding: '10px', marginBottom: '12px' }}
-        />
-        {error && <p style={{ color: 'red' }}>{error}</p>}
-        <button type="submit" style={{
-          width: '100%',
-          padding: '10px',
-          backgroundColor: '#185FA5',
-          color: '#fff',
-          border: 'none',
-          borderRadius: '6px',
-          cursor: 'pointer',
-        }}>
-          Log in
-        </button>
-      </form>
+    <div style={{ background: 'var(--bg-soft)', minHeight: 'calc(100vh - 64px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
+      <div className="card" style={{ maxWidth: '400px', width: '100%' }}>
+        <h2 style={{ marginBottom: '6px' }}>Welcome back</h2>
+        <p style={{ fontSize: '14px', marginBottom: '24px' }}>Log in to continue to JobBoard</p>
+
+        <form onSubmit={handleSubmit}>
+          <label className="field-label">Email</label>
+          <input
+            type="email"
+            className="input"
+            placeholder="you@example.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          <label className="field-label">Password</label>
+          <input
+            type="password"
+            className="input"
+            placeholder="••••••••"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+
+          {error && (
+            <div className="badge badge-danger" style={{ display: 'block', padding: '10px 14px', marginBottom: '14px', fontWeight: 400 }}>
+              {error}
+            </div>
+          )}
+
+          <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>
+            Log in
+          </button>
+        </form>
+
+        <p style={{ textAlign: 'center', fontSize: '14px', marginTop: '20px' }}>
+          Don't have an account? <Link to="/register" style={{ color: 'var(--primary)' }}>Register</Link>
+        </p>
+      </div>
     </div>
   );
 }

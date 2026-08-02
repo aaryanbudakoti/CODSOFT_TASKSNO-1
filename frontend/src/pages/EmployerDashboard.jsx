@@ -13,15 +13,15 @@ function EmployerDashboard() {
   const [posting, setPosting] = useState(false);
 
   const fetchMyJobs = async () => {
-  try {
-    const res = await api.get('/jobs/my/listings');
-    setJobs(res.data);
-  } catch (error) {
-    console.error('Failed to fetch jobs:', error);
-  } finally {
-    setLoading(false);
-  }
-};
+    try {
+      const res = await api.get('/jobs/my/listings');
+      setJobs(res.data);
+    } catch (error) {
+      console.error('Failed to fetch jobs:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
     fetchMyJobs();
@@ -47,7 +47,7 @@ function EmployerDashboard() {
   };
 
   const handleDelete = async (jobId) => {
-    if (!confirm('Delete this job?')) return;
+    if (!confirm('Delete this job? This cannot be undone.')) return;
     try {
       await api.delete(`/jobs/${jobId}`);
       fetchMyJobs();
@@ -56,65 +56,82 @@ function EmployerDashboard() {
     }
   };
 
-  if (loading) return <p style={{ padding: '32px' }}>Loading...</p>;
+  if (loading) {
+    return (
+      <div className="container" style={{ padding: '48px 24px' }}>
+        <h2 style={{ marginBottom: '24px' }}>Employer Dashboard</h2>
+        {[1, 2].map((i) => (
+          <div key={i} className="skeleton" style={{ height: '110px', marginBottom: '16px' }} />
+        ))}
+      </div>
+    );
+  }
 
   return (
-    <div style={{ padding: '32px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-        <h2>Employer Dashboard</h2>
-        <button onClick={() => setShowForm(!showForm)} style={{
-          backgroundColor: '#639922', color: '#fff', border: 'none',
-          padding: '10px 20px', borderRadius: '6px', cursor: 'pointer',
-        }}>
-          {showForm ? 'Cancel' : '+ Post a Job'}
+    <div className="container" style={{ padding: '48px 24px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '32px' }}>
+        <div>
+          <h2 style={{ marginBottom: '4px' }}>Employer Dashboard</h2>
+          <p>{jobs.length} {jobs.length === 1 ? 'job' : 'jobs'} posted</p>
+        </div>
+        <button onClick={() => setShowForm(!showForm)} className="btn btn-accent">
+          {showForm ? 'Cancel' : '+ Post a job'}
         </button>
       </div>
 
       {showForm && (
-        <form onSubmit={handlePostJob} style={{
-          border: '1px solid #ddd', borderRadius: '8px', padding: '20px', marginBottom: '24px', maxWidth: '500px',
-        }}>
-          <input name="title" placeholder="Job title" value={formData.title} onChange={handleChange} required
-            style={{ width: '100%', padding: '10px', marginBottom: '10px', borderRadius: '6px', border: '1px solid #ddd' }} />
-          <textarea name="description" placeholder="Description" value={formData.description} onChange={handleChange} required
-            style={{ width: '100%', padding: '10px', marginBottom: '10px', borderRadius: '6px', border: '1px solid #ddd', minHeight: '80px' }} />
-          <input name="category" placeholder="Category (e.g. Engineering)" value={formData.category} onChange={handleChange} required
-            style={{ width: '100%', padding: '10px', marginBottom: '10px', borderRadius: '6px', border: '1px solid #ddd' }} />
-          <input name="location" placeholder="Location" value={formData.location} onChange={handleChange} required
-            style={{ width: '100%', padding: '10px', marginBottom: '10px', borderRadius: '6px', border: '1px solid #ddd' }} />
-          <input name="salaryRange" placeholder="Salary range (optional)" value={formData.salaryRange} onChange={handleChange}
-            style={{ width: '100%', padding: '10px', marginBottom: '10px', borderRadius: '6px', border: '1px solid #ddd' }} />
-          <select name="jobType" value={formData.jobType} onChange={handleChange}
-            style={{ width: '100%', padding: '10px', marginBottom: '10px', borderRadius: '6px', border: '1px solid #ddd' }}>
+        <form onSubmit={handlePostJob} className="card" style={{ marginBottom: '28px', maxWidth: '520px' }}>
+          <label className="field-label">Job title</label>
+          <input name="title" className="input" placeholder="e.g. Frontend Developer" value={formData.title} onChange={handleChange} required />
+
+          <label className="field-label">Description</label>
+          <textarea name="description" className="input" placeholder="Role responsibilities..." value={formData.description} onChange={handleChange} required style={{ minHeight: '90px', resize: 'vertical' }} />
+
+          <label className="field-label">Category</label>
+          <input name="category" className="input" placeholder="e.g. Engineering" value={formData.category} onChange={handleChange} required />
+
+          <label className="field-label">Location</label>
+          <input name="location" className="input" placeholder="e.g. Bangalore" value={formData.location} onChange={handleChange} required />
+
+          <label className="field-label">Salary range (optional)</label>
+          <input name="salaryRange" className="input" placeholder="e.g. 6-10 LPA" value={formData.salaryRange} onChange={handleChange} />
+
+          <label className="field-label">Job type</label>
+          <select name="jobType" className="input" value={formData.jobType} onChange={handleChange}>
             <option value="full-time">Full-time</option>
             <option value="part-time">Part-time</option>
             <option value="remote">Remote</option>
             <option value="internship">Internship</option>
           </select>
-          <button type="submit" disabled={posting} style={{
-            backgroundColor: '#185FA5', color: '#fff', border: 'none',
-            padding: '10px 20px', borderRadius: '6px', cursor: 'pointer',
-          }}>
-            {posting ? 'Posting...' : 'Post Job'}
+
+          <button type="submit" disabled={posting} className="btn btn-primary" style={{ width: '100%', marginTop: '4px' }}>
+            {posting ? 'Posting...' : 'Post job'}
           </button>
         </form>
       )}
 
-      <h3>Your Jobs</h3>
+      {jobs.length === 0 && !showForm && (
+        <div className="card" style={{ textAlign: 'center', padding: '48px' }}>
+          <p style={{ marginBottom: '16px' }}>You haven't posted any jobs yet.</p>
+          <button onClick={() => setShowForm(true)} className="btn btn-accent">+ Post a job</button>
+        </div>
+      )}
+
       {jobs.map((job) => (
-        <div key={job._id} style={{
-          border: '1px solid #ddd', borderRadius: '8px', padding: '16px', marginBottom: '12px',
-        }}>
-          <h4 style={{ margin: '0 0 8px' }}>{job.title}</h4>
-          <p style={{ margin: '0 0 8px', color: '#555' }}>{job.location} · {job.jobType}</p>
-          <div style={{ display: 'flex', gap: '16px' }}>
-            <Link to={`/jobs/${job._id}`} style={{ color: '#185FA5' }}>View</Link>
-            <Link to={`/employer/applicants/${job._id}`} style={{ color: '#185FA5' }}>View Applicants</Link>
-            <button onClick={() => handleDelete(job._id)} style={{
-              background: 'none', border: 'none', color: '#A32D2D', cursor: 'pointer', padding: 0,
-            }}>
+        <div key={job._id} className="card card-hover" style={{ marginBottom: '16px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px', marginBottom: '12px' }}>
+            <div>
+              <h3 style={{ marginBottom: '4px' }}>{job.title}</h3>
+              <p style={{ fontSize: '13.5px', marginBottom: '10px' }}>{job.location}</p>
+              <span className="badge badge-primary">{job.jobType}</span>
+            </div>
+            <button onClick={() => handleDelete(job._id)} className="btn-ghost" style={{ fontSize: '13px' }}>
               Delete
             </button>
+          </div>
+          <div style={{ display: 'flex', gap: '10px' }}>
+            <Link to={`/jobs/${job._id}`} className="btn btn-outline btn-sm">View</Link>
+            <Link to={`/employer/applicants/${job._id}`} className="btn btn-outline btn-sm">View applicants</Link>
           </div>
         </div>
       ))}
