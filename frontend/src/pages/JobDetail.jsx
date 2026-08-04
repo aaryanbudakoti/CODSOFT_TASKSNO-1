@@ -104,12 +104,40 @@ function JobDetail() {
             </div>
           ) : (
             <form onSubmit={handleApply}>
-              <input
-                type="file"
-                accept=".pdf,.doc,.docx"
-                onChange={(e) => setResumeFile(e.target.files[0])}
-                style={{ marginBottom: '14px', display: 'block', fontSize: '14px' }}
-              />
+              <label
+  htmlFor="resume-upload"
+  style={{
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px',
+    border: '1.5px dashed var(--border)',
+    borderRadius: 'var(--radius-md)',
+    padding: '14px 16px',
+    cursor: 'pointer',
+    marginBottom: '16px',
+    background: 'var(--bg-soft)',
+    transition: 'border-color 0.18s ease',
+  }}
+>
+  <span style={{
+    width: '32px', height: '32px', borderRadius: '8px',
+    background: 'var(--primary-light)', color: 'var(--primary-dark)',
+    display: 'flex', alignItems: 'center', justifyContent: 'center',
+    fontSize: '16px', flexShrink: 0,
+  }}>
+    📄
+  </span>
+  <span style={{ fontSize: '14px', color: resumeFile ? 'var(--text)' : 'var(--text-muted)' }}>
+    {resumeFile ? resumeFile.name : 'Click to upload resume (PDF, DOC, DOCX)'}
+  </span>
+  <input
+    id="resume-upload"
+    type="file"
+    accept=".pdf,.doc,.docx"
+    onChange={(e) => setResumeFile(e.target.files[0])}
+    style={{ display: 'none' }}
+  />
+      </label>
               <button type="submit" disabled={submitting} className="btn btn-accent">
                 {submitting ? 'Submitting...' : 'Apply Now'}
               </button>

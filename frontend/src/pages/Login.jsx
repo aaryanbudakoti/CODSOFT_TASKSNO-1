@@ -8,6 +8,7 @@ function Login() {
   const [error, setError] = useState('');
   const { login } = useAuth();
   const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -37,14 +38,28 @@ function Login() {
             required
           />
           <label className="field-label">Password</label>
-          <input
-            type="password"
-            className="input"
-            placeholder="••••••••"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
+<div style={{ position: 'relative' }}>
+  <input
+    type={showPassword ? 'text' : 'password'}
+    className="input"
+    placeholder="••••••••"
+    value={password}
+    onChange={(e) => setPassword(e.target.value)}
+    required
+    style={{ paddingRight: '44px' }}
+  />
+  <button
+    type="button"
+    onClick={() => setShowPassword(!showPassword)}
+    style={{
+      position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)',
+      background: 'none', border: 'none', cursor: 'pointer', padding: '4px',
+      color: 'var(--text-muted)', fontSize: '13px',
+    }}
+  >
+    {showPassword ? 'Hide' : 'Show'}
+  </button>
+</div>
 
           {error && (
             <div className="badge badge-danger" style={{ display: 'block', padding: '10px 14px', marginBottom: '14px', fontWeight: 400 }}>
