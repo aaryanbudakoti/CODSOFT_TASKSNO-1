@@ -28,7 +28,11 @@ function Register() {
 
   return (
     <div style={{ background: 'var(--bg-soft)', minHeight: 'calc(100vh - 64px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
-      <div className="card" style={{ maxWidth: '420px', width: '100%' }}>
+      <div className="card" style={{
+  maxWidth: '420px',
+  width: '100%',
+  boxShadow: '0 20px 60px -12px rgba(99, 153, 34, 0.25), 0 0 0 1px rgba(99, 153, 34, 0.06)',
+}}>
         <h2 style={{ marginBottom: '6px' }}>Create your account</h2>
         <p style={{ fontSize: '14px', marginBottom: '24px' }}>Join JobBoard to get started</p>
 

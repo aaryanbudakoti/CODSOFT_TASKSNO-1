@@ -17,7 +17,7 @@ function Footer() {
                 background: 'var(--primary)', color: '#fff',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: '13px', fontWeight: 700,
-              }}>J</span>
+              }}>H</span>
               <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 600, fontSize: '15px' }}>
                 Hirely
               </span>

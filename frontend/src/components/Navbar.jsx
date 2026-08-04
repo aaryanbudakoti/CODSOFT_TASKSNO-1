@@ -26,8 +26,8 @@ function Navbar() {
       <div style={{ height: '3px', background: 'linear-gradient(90deg, var(--primary), var(--accent))' }} />
       <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: '64px' }}>
         <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text)', fontFamily: "'Poppins', sans-serif", fontWeight: 600, fontSize: '18px', textDecoration: 'none' }}>
-          <span style={{ width: '30px', height: '30px', borderRadius: '8px', background: 'var(--primary)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', fontWeight: 700 }}>J</span>
-        Hirely
+          <span style={{ width: '30px', height: '30px', borderRadius: '8px', background: 'var(--primary)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', fontWeight: 700 }}>H</span>
+          Hirely
         </Link>
 
         {/* Desktop links */}
@@ -52,9 +52,20 @@ function Navbar() {
         <button
           className="nav-mobile-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
-          style={{ display: 'none', background: 'none', border: 'none', fontSize: '22px', cursor: 'pointer' }}
+          style={{ display: 'none', background: 'none', border: 'none', cursor: 'pointer', padding: '8px' }}
         >
-          {menuOpen ? '✕' : '☰'}
+          {menuOpen ? (
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          ) : (
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          )}
         </button>
       </div>
 
@@ -79,6 +90,7 @@ function Navbar() {
       )}
     </nav>
   );
+
 }
 
 export default Navbar;

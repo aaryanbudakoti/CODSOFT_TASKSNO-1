@@ -23,7 +23,11 @@ function Login() {
 
   return (
     <div style={{ background: 'var(--bg-soft)', minHeight: 'calc(100vh - 64px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
-      <div className="card" style={{ maxWidth: '400px', width: '100%' }}>
+      <div className="card" style={{
+  maxWidth: '400px',
+  width: '100%',
+  boxShadow: '0 20px 60px -12px rgba(24, 95, 165, 0.25), 0 0 0 1px rgba(24, 95, 165, 0.06)',
+}}>
         <h2 style={{ marginBottom: '6px' }}>Welcome back</h2>
         <p style={{ fontSize: '14px', marginBottom: '24px' }}>Log in to continue to JobBoard</p>
 
