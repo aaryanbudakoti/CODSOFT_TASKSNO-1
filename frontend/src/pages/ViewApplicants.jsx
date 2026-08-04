@@ -88,14 +88,14 @@ function ViewApplicants() {
           </div>
 
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
-            
-              href={`http://localhost:5000${app.resumeUrl}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline btn-sm"
-            <a>
-              View resume
-            </a>
+  
+   <a href={`http://localhost:5000${app.resumeUrl}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="btn btn-outline btn-sm"
+  >
+    View resume
+  </a>
 
             {app.status === 'pending' || app.status === 'reviewed' ? (
               <>
