@@ -14,21 +14,20 @@ function Navbar() {
     navigate('/');
   };
 
-  const linkStyle = (path) => ({
-    color: location.pathname === path ? 'var(--primary)' : 'var(--text-muted)',
-    fontWeight: location.pathname === path ? 500 : 400,
-    textDecoration: 'none',
-    fontSize: '14.5px',
-  });
+ const linkStyle = (path) => ({
+  color: location.pathname === path ? '#fff' : 'rgba(255,255,255,0.75)',
+  fontWeight: location.pathname === path ? 600 : 400,
+  textDecoration: 'none',
+  fontSize: '14.5px',
+});
 
   return (
-    <nav style={{ position: 'sticky', top: 0, zIndex: 50, background: '#fff', borderBottom: '1px solid var(--border)' }}>
-      <div style={{ height: '3px', background: 'linear-gradient(90deg, var(--primary), var(--accent))' }} />
+    <nav style={{ position: 'sticky', top: 0, zIndex: 50, background: 'var(--primary)', boxShadow: '0 2px 12px rgba(12,68,124,0.15)' }}>
       <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: '64px' }}>
-        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text)', fontFamily: "'Poppins', sans-serif", fontWeight: 600, fontSize: '18px', textDecoration: 'none' }}>
-          <span style={{ width: '30px', height: '30px', borderRadius: '8px', background: 'var(--primary)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', fontWeight: 700 }}>H</span>
-          Hirely
-        </Link>
+        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#fff', fontFamily: "'Poppins', sans-serif", fontWeight: 600, fontSize: '18px', textDecoration: 'none' }}>
+  <span style={{ width: '30px', height: '30px', borderRadius: '8px', background: '#fff', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', fontWeight: 700 }}>H</span>
+  Hirely
+</Link>
 
         {/* Desktop links */}
         <div className="nav-desktop" style={{ display: 'flex', gap: '28px', alignItems: 'center' }}>
@@ -38,7 +37,7 @@ function Navbar() {
               <Link to={user.role === 'employer' ? '/employer/dashboard' : '/candidate/dashboard'} style={linkStyle(user.role === 'employer' ? '/employer/dashboard' : '/candidate/dashboard')}>
                 Dashboard
               </Link>
-              <button onClick={handleLogout} className="btn btn-outline btn-sm">Log out</button>
+              <button onClick={handleLogout} className="btn btn-outline-inverse btn-sm">Log out</button>
             </>
           ) : (
             <>
