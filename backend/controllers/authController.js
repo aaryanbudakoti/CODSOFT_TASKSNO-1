@@ -1,10 +1,22 @@
 const User = require('../models/User');
 const generateToken = require('../utils/generateToken');
 
+const DISPOSABLE_DOMAINS = [
+  'mailinator.com', 'tempmail.com', '10minutemail.com', 'guerrillamail.com',
+  'throwawaymail.com', 'yopmail.com', 'trashmail.com', 'fakeinbox.com',
+  'getnada.com', 'temp-mail.org', 'sharklasers.com', 'maildrop.cc',
+];
+
+const isDisposableEmail = (email) => {
+  const domain = email.split('@')[1]?.toLowerCase();
+  return DISPOSABLE_DOMAINS.includes(domain);
+};
 const registerUser = async (req, res) => {
   try {
     const { name, email, password, role, companyName } = req.body;
-
+    if (isDisposableEmail(email)) {
+  return res.status(400).json({ message: 'Please use a permanent email address, not a temporary/disposable one' });
+}
     const userExists = await User.findOne({ email });
     if (userExists) {
       return res.status(400).json({ message: 'User already exists' });

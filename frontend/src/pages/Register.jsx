@@ -9,6 +9,7 @@ function Register() {
   const [error, setError] = useState('');
   const { register } = useAuth();
   const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -39,7 +40,29 @@ function Register() {
           <input name="email" type="email" className="input" placeholder="you@example.com" value={formData.email} onChange={handleChange} required />
 
           <label className="field-label">Password</label>
-          <input name="password" type="password" className="input" placeholder="••••••••" value={formData.password} onChange={handleChange} required />
+<div style={{ position: 'relative' }}>
+  <input
+    name="password"
+    type={showPassword ? 'text' : 'password'}
+    className="input"
+    placeholder="••••••••"
+    value={formData.password}
+    onChange={handleChange}
+    required
+    style={{ paddingRight: '44px' }}
+  />
+  <button
+    type="button"
+    onClick={() => setShowPassword(!showPassword)}
+    style={{
+      position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)',
+      background: 'none', border: 'none', cursor: 'pointer', padding: '4px',
+      color: 'var(--text-muted)', fontSize: '13px',
+    }}
+  >
+    {showPassword ? 'Hide' : 'Show'}
+  </button>
+</div>
 
           <label className="field-label">I am a</label>
           <select name="role" className="input" value={formData.role} onChange={handleChange}>
